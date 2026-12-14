@@ -15,6 +15,8 @@ const Utterances: React.FC<Props> = ({ issueTerm }) => {
   const router = useRouter()
 
   useEffect(() => {
+    if (!CONFIG.utterances.config.repo) return
+
     const theme = `github-${scheme}`
     const script = document.createElement("script")
     const anchor = document.getElementById("comments")
@@ -31,9 +33,9 @@ const Utterances: React.FC<Props> = ({ issueTerm }) => {
     })
     anchor.appendChild(script)
     return () => {
-      anchor.innerHTML = ""
+      if (anchor) anchor.innerHTML = ""
     }
-  }, [scheme, router])
+  }, [scheme, router, issueTerm])
   return (
     <>
       <StyledWrapper id="comments">

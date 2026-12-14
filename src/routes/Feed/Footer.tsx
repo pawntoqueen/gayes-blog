@@ -11,15 +11,23 @@ type Props = {
 }
 
 const Footer: React.FC<Props> = ({ className }) => {
+  const copyright = `© ${CONFIG.profile.name} ${
+    from === y || !from ? y : `${from} - ${y}`
+  }`
+
   return (
     <StyledWrapper className={className}>
-      <a
-        href={`https://github.com/${CONFIG.profile.github}`}
-        target="_blank"
-        rel="noreferrer"
-      >
-        © {CONFIG.profile.name} {from === y || !from ? y : `${from} - ${y}`}
-      </a>
+      {CONFIG.profile.github ? (
+        <a
+          href={`https://github.com/${CONFIG.profile.github}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {copyright}
+        </a>
+      ) : (
+        <span>{copyright}</span>
+      )}
     </StyledWrapper>
   )
 }
@@ -27,7 +35,8 @@ const Footer: React.FC<Props> = ({ className }) => {
 export default Footer
 
 const StyledWrapper = styled.div`
-  a {
+  a,
+  span {
     margin-top: 0.75rem;
     font-size: 0.875rem;
     line-height: 1.25rem;

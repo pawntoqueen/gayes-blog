@@ -1,8 +1,12 @@
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
-import { ExtendedRecordMap } from "notion-types"
+import { Block, ExtendedRecordMap } from "notion-types"
 import useScheme from "src/hooks/useScheme"
+import {
+  customMapImageUrl,
+  toProxiedNotionImageUrl,
+} from "src/libs/utils/notion/customMapImageUrl"
 
 // core styles shared by all of react-notion-x (required)
 import "react-notion-x/src/styles.css"
@@ -50,6 +54,12 @@ const mapPageUrl = (id: string) => {
   return "https://www.notion.so/" + id.replace(/-/g, "")
 }
 
+const mapImageUrl = (url: string, block: Block) => {
+  if (!url) return ""
+  const mapped = customMapImageUrl(url, block)
+  return toProxiedNotionImageUrl(mapped)
+}
+
 type Props = {
   recordMap: ExtendedRecordMap
 }
@@ -71,6 +81,7 @@ const NotionRenderer: FC<Props> = ({ recordMap }) => {
           nextLink: Link,
         }}
         mapPageUrl={mapPageUrl}
+        mapImageUrl={mapImageUrl}
       />
     </StyledWrapper>
   )

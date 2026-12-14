@@ -5,6 +5,7 @@ import { formatDate } from "src/libs/utils"
 import Image from "next/image"
 import React from "react"
 import styled from "@emotion/styled"
+import { toProxiedNotionImageUrl } from "src/libs/utils/notion/customMapImageUrl"
 
 type Props = {
   data: TPost
@@ -51,9 +52,11 @@ const PostHeader: React.FC<Props> = ({ data }) => {
           {data.thumbnail && (
             <div className="thumbnail">
               <Image
-                src={data.thumbnail}
+                src={toProxiedNotionImageUrl(data.thumbnail)}
                 css={{ objectFit: "cover" }}
                 fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                priority
                 alt={data.title}
               />
             </div>

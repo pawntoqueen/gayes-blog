@@ -48,7 +48,7 @@ const PostList: React.FC<Props> = ({ q }) => {
 
       return newFilteredPosts
     })
-  }, [q, currentTag, currentCategory, currentOrder, setFilteredPosts])
+  }, [data, q, currentTag, currentCategory, currentOrder, setFilteredPosts])
 
   return (
     <>
@@ -56,8 +56,8 @@ const PostList: React.FC<Props> = ({ q }) => {
         {!filteredPosts.length && (
           <p className="text-gray-500 dark:text-gray-300">Nothing! 😺</p>
         )}
-        {filteredPosts.map((post) => (
-          <PostCard key={post.id} data={post} />
+        {filteredPosts.map((post, idx) => (
+          <PostCard key={post.id} data={post} priority={idx === 0} />
         ))}
       </div>
     </>

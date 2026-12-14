@@ -11,6 +11,9 @@ const SearchInput: React.FC<Props> = ({ ...props }) => {
         <Emoji>🔎</Emoji> Search
       </div>
       <input
+        id="search-input"
+        name="search"
+        aria-label="Search posts"
         className="mid"
         type="text"
         placeholder="Search Keyword..."

@@ -1,6 +1,7 @@
 import { getTextContent, getDateValue } from "notion-utils"
 import { NotionAPI } from "notion-client"
 import { BlockMap, CollectionPropertySchemaMap } from "notion-types"
+import { CONFIG } from "site.config"
 import { customMapImageUrl } from "./customMapImageUrl"
 
 async function getPageProperties(
@@ -68,14 +69,17 @@ async function getPageProperties(
             if (rawUsers[i][0][1]) {
               const userId = rawUsers[i][0]
               const res: any = await api.getUsers(userId, fetchOptions.gotOptions)
-              const resValue =
+              const rawUser =
                 res?.recordMapWithRoles?.notion_user?.[userId[1]]?.value
+              const resValue = rawUser?.value ?? rawUser
               const user = {
                 id: resValue?.id || "",
                 name:
                   resValue?.name ||
-                  (resValue?.family_name ? `${resValue?.family_name}${resValue?.given_name || ""}` : "") ||
-                  "Author",
+                  (resValue?.family_name
+                    ? `${resValue?.family_name}${resValue?.given_name || ""}`
+                    : "") ||
+                  CONFIG.profile.name,
                 profile_photo: resValue?.profile_photo || null,
               }
               users.push(user)

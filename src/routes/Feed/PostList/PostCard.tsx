@@ -6,12 +6,14 @@ import { TPost } from "../../../types"
 import Image from "next/image"
 import Category from "../../../components/Category"
 import styled from "@emotion/styled"
+import { toProxiedNotionImageUrl } from "src/libs/utils/notion/customMapImageUrl"
 
 type Props = {
   data: TPost
+  priority?: boolean
 }
 
-const PostCard: React.FC<Props> = ({ data }) => {
+const PostCard: React.FC<Props> = ({ data, priority }) => {
   const category = (data.category && data.category?.[0]) || undefined
 
   return (
@@ -25,8 +27,10 @@ const PostCard: React.FC<Props> = ({ data }) => {
         {data.thumbnail && (
           <div className="thumbnail">
             <Image
-              src={data.thumbnail}
+              src={toProxiedNotionImageUrl(data.thumbnail)}
               fill
+              priority={priority}
+              sizes="(max-width: 768px) 100vw, 720px"
               alt={data.title}
               css={{ objectFit: "cover" }}
             />

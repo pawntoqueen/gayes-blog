@@ -23,7 +23,7 @@ export const getStaticPaths = async () => {
 
   return {
     paths: filteredPost.map((row) => `/${row.slug}`),
-    fallback: true,
+    fallback: "blocking",
   }
 }
 
@@ -36,7 +36,13 @@ export const getStaticProps: GetStaticProps = async (context) => {
 
   const detailPosts = filterPosts(posts, filter)
   const postDetail = detailPosts.find((t: any) => t.slug === slug)
-  const recordMap = await getRecordMap(postDetail?.id!)
+  if (!postDetail) {
+    return {
+      notFound: true,
+    }
+  }
+
+  const recordMap = await getRecordMap(postDetail.id)
 
   await queryClient.prefetchQuery(queryKey.post(`${slug}`), () => ({
     ...postDetail,
@@ -58,14 +64,20 @@ const DetailPage: NextPageWithLayout = () => {
 
   const image =
     post.thumbnail ??
-    CONFIG.ogImageGenerateURL ??
-    `${CONFIG.ogImageGenerateURL}/${encodeURIComponent(post.title)}.png`
+    (CONFIG.ogImageGenerateURL
+      ? `${CONFIG.ogImageGenerateURL}/${encodeURIComponent(post.title)}.png`
+      : undefined)
 
-  const date = post.date?.start_date || post.createdTime || ""
+  const rawDate = post.date?.start_date || post.createdTime || ""
+  const parsedDate = rawDate ? new Date(rawDate) : null
+  const isoDate =
+    parsedDate && !isNaN(parsedDate.getTime())
+      ? parsedDate.toISOString()
+      : undefined
 
   const meta = {
     title: post.title,
-    date: new Date(date).toISOString(),
+    date: isoDate,
     image: image,
     description: post.summary || "",
     type: post.type[0],

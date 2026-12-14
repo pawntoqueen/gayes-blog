@@ -14,7 +14,13 @@ const ProfileCard: React.FC<Props> = () => {
       </div>
       <div className="content">
         <div className="top">
-          <Image src={CONFIG.profile.image} fill alt="" />
+          <Image
+            src={CONFIG.profile.image}
+            fill
+            sizes="(max-width: 1024px) 100vw, 240px"
+            priority
+            alt={CONFIG.profile.name}
+          />
         </div>
         <div className="mid">
           <div className=" name">{CONFIG.profile.name}</div>

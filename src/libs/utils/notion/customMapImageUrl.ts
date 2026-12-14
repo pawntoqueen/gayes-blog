@@ -55,3 +55,11 @@ export const customMapImageUrl = (url: string, block: Block): string => {
 
   return url
 }
+
+export const toProxiedNotionImageUrl = (url: string): string => {
+  if (!url) return url
+  if (url.startsWith("https://www.notion.so/image/")) {
+    return `/api/notion-image?url=${encodeURIComponent(url)}`
+  }
+  return url
+}
