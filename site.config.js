@@ -20,7 +20,7 @@ const CONFIG = {
   projects: [
     {
       name: `Private Cloud Blogs`,
-      href: "https://www.gayesuner.com",
+      href: "https://blogs.gayesuner.com",
     },
   ],
   // blog setting (required)
@@ -31,7 +31,7 @@ const CONFIG = {
   },
 
   // CONFIG configration (required)
-  link: "https://www.gayesuner.com",
+  link: "https://blogs.gayesuner.com",
   since: 2024, // If leave this empty, current year will be used.
   lang: "en-US", // ['en-US', 'zh-CN', 'zh-HK', 'zh-TW', 'ja-JP', 'es-ES', 'ko-KR']
   ogImageGenerateURL: "https://og-image-korean.vercel.app", // The link to generate OG image, don't end with a slash
