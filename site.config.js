@@ -3,7 +3,7 @@ const CONFIG = {
   profile: {
     name: "Gaye Suner",
     image: "/image.png", // If you want to create your own notion avatar, check out https://notion-avatar.vercel.app
-    role: "Cloud Engineer",
+    role: "Cloud & Automation Engineer | ANKASOFT",
     bio: "vmware, virtualization, cloud, automation, orchestration, devops",
     email: "gayemsuner@gmail.com",
     linkedin: "",
@@ -61,7 +61,7 @@ const CONFIG = {
     },
   },
   utterances: {
-    enable: true,
+    enable: false,
     config: {
       repo: process.env.NEXT_PUBLIC_UTTERANCES_REPO || "",
       "issue-term": "og:title",
@@ -76,7 +76,7 @@ const CONFIG = {
     },
   },
   isProd: process.env.VERCEL_ENV === "production", // distinguish between development and production environment (ref: https://vercel.com/docs/environment-variables#system-environment-variables)
-  revalidateTime: 21600 * 7, // revalidate time for [slug], index
+  revalidateTime: 3600, // 1 hour — revalidate time for [slug], index
 }
 
 module.exports = { CONFIG }
